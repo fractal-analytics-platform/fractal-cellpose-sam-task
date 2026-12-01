@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.1
+
+- Add anisotropic Gaussian blur to the pre-processing options.
+
 ## v0.3.0
 
 - Require cellpose 4.2 (`cellpose>=4.2,<5.0`, up from `>=4.0.6`) (#38).
