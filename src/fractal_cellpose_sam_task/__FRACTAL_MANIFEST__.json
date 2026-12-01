@@ -160,6 +160,47 @@
             "title": "AdvancedCellposeParameters",
             "type": "object"
           },
+          "AnisotropicGaussianBlurConfig": {
+            "description": "Configuration for anisotropic Gaussian blur transformation.",
+            "properties": {
+              "type": {
+                "const": "Anisotropic Gaussian Blur Filter",
+                "default": "Anisotropic Gaussian Blur Filter",
+                "description": "Transformation type identifier for anisotropic Gaussian blur filtering.",
+                "title": "Type",
+                "type": "string"
+              },
+              "sigma_x": {
+                "default": 2.0,
+                "description": "Standard deviation for Gaussian kernel along the X axis.",
+                "exclusiveMinimum": 0,
+                "title": "Sigma X",
+                "type": "number"
+              },
+              "sigma_y": {
+                "default": 2.0,
+                "description": "Standard deviation for Gaussian kernel along the Y axis.",
+                "exclusiveMinimum": 0,
+                "title": "Sigma Y",
+                "type": "number"
+              },
+              "sigma_z": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Standard deviation for Gaussian kernel in Z axis.\nIf not specified, no blurring is applied in Z axis.",
+                "title": "Sigma Z"
+              }
+            },
+            "title": "AnisotropicGaussianBlurConfig",
+            "type": "object"
+          },
           "CellposeChannels": {
             "description": "Cellpose channels configuration.",
             "properties": {
@@ -661,6 +702,7 @@
                 "items": {
                   "discriminator": {
                     "mapping": {
+                      "Anisotropic Gaussian Blur Filter": "#/$defs/AnisotropicGaussianBlurConfig",
                       "Gaussian Blur Filter": "#/$defs/GaussianBlurConfig",
                       "Histogram Equalization": "#/$defs/HistogramEqualizationConfig",
                       "Median Filter": "#/$defs/MedianFilterConfig"
@@ -670,6 +712,9 @@
                   "oneOf": [
                     {
                       "$ref": "#/$defs/GaussianBlurConfig"
+                    },
+                    {
+                      "$ref": "#/$defs/AnisotropicGaussianBlurConfig"
                     },
                     {
                       "$ref": "#/$defs/MedianFilterConfig"
